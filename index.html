@@ -1,19 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ditto — says it for you</title>
+<title>Ditto — 你的嘴替</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC",sans-serif;background:linear-gradient(180deg,#EAF4FE,#D8EAFB);min-height:100vh;display:flex;justify-content:center;padding:28px 12px 40px}
-.dt-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;max-width:420px}
-.dt-title{font-size:26px;font-weight:800;color:#22303F;letter-spacing:.3px}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(180deg,#EAF4FE,#D8EAFB);min-height:100vh;display:flex;justify-content:center;padding:24px 12px 40px}
+.dt-wrap{display:flex;flex-direction:column;align-items:center;gap:11px;width:100%;max-width:420px}
+.dt-toprow{display:flex;align-items:center;gap:12px}
+.dt-title{font-size:24px;font-weight:800;color:#22303F;letter-spacing:.3px}
 .dt-title span{color:#3489DB}
+.dt-lang{display:flex;border:1px solid #B9D2E8;border-radius:16px;overflow:hidden}
+.dt-lang button{font-size:12px;padding:5px 12px;border:none;background:transparent;color:#5B6B7E;cursor:pointer;font-family:inherit}
+.dt-lang button.on{background:#4A9DE8;color:#fff}
 .dt-tabs{display:flex;gap:8px}
 .dt-tab{font-size:13px;padding:7px 14px;border-radius:20px;border:1px solid #B9D2E8;color:#5B6B7E;background:transparent;cursor:pointer;transition:all .25s;font-family:inherit}
 .dt-tab.on{background:#4A9DE8;border-color:#4A9DE8;color:#fff}
-.dt-cap{min-height:48px;font-size:17px;font-weight:500;color:#22303F;text-align:center;transition:opacity .3s;padding:0 8px;display:flex;align-items:center}
+.dt-cap{min-height:46px;font-size:17px;font-weight:500;color:#22303F;text-align:center;transition:opacity .3s;padding:0 8px;display:flex;align-items:center}
 .dt-device{width:330px;background:#17191d;border-radius:40px;padding:9px;box-shadow:0 16px 44px rgba(30,60,90,.28);flex-shrink:0}
 .dt-screen{background:#EFF5FB;border-radius:32px;overflow:hidden;height:640px;display:flex;flex-direction:column;position:relative}
 .dt-head{height:52px;background:#fff;border-bottom:1px solid #E3EAF2;display:flex;align-items:center;gap:10px;padding:0 14px;flex-shrink:0}
@@ -21,7 +25,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC
 .dt-hname{font-size:14px;font-weight:600;color:#22303F;line-height:1.2}
 .dt-hsub{font-size:11px;color:#93A3B4}
 .dt-chat{flex:1;overflow:hidden;padding:12px;display:flex;flex-direction:column;gap:7px;justify-content:flex-end}
-.dt-bub{max-width:82%;padding:8px 11px;border-radius:14px;font-size:12px;line-height:1.45;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.dt-bub{max-width:82%;padding:8px 11px;border-radius:14px;font-size:12px;line-height:1.5;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
 .dt-bub.show{opacity:1;transform:none}
 .dt-in{align-self:flex-start;background:#fff;border:1px solid #E3EAF2;color:#22303F;border-bottom-left-radius:4px}
 .dt-out{align-self:flex-end;background:#4A9DE8;color:#fff;border-bottom-right-radius:4px}
@@ -55,10 +59,13 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC
 .dt-spin{width:22px;height:22px;border:3px solid #C6CBD2;border-top-color:#4A9DE8;border-radius:50%;animation:dtsp .7s linear infinite}
 @keyframes dtsp{to{transform:rotate(360deg)}}
 .dt-load span{font-size:12px;color:#5B6B7E}
-.dt-res{background:#fff;border:1px solid #E3EAF2;border-radius:13px;padding:10px 12px;font-size:11.5px;line-height:1.5;color:#22303F;flex:1;overflow:hidden}
+.dt-res{background:#fff;border:1px solid #E3EAF2;border-radius:13px;padding:10px 12px;font-size:11.5px;line-height:1.55;color:#22303F;flex:1;overflow:hidden}
+.dt-tones{display:flex;gap:6px;overflow:hidden}
+.dt-tone{flex-shrink:0;font-size:11.5px;padding:6px 12px;border-radius:15px;background:#fff;border:1px solid #E3EAF2;color:#22303F;transition:box-shadow .3s,background .3s,transform .15s}
+.dt-tone.hot{box-shadow:0 0 0 3px rgba(74,157,232,.4);background:#E4F1FD;transform:scale(.96)}
 .dt-resbtns{display:flex;gap:8px}
-.dt-ghost{flex:1;height:40px;border-radius:12px;background:#fff;border:1px solid #E3EAF2;color:#22303F;font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:6px;transition:transform .15s,box-shadow .3s}
-.dt-fillbtn{flex:1;height:40px;border-radius:12px;background:#4A9DE8;color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;transition:transform .15s,box-shadow .3s}
+.dt-ghost{flex:1;height:38px;border-radius:12px;background:#fff;border:1px solid #E3EAF2;color:#22303F;font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:6px;transition:transform .15s,box-shadow .3s}
+.dt-fillbtn{flex:1;height:38px;border-radius:12px;background:#4A9DE8;color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;transition:transform .15s,box-shadow .3s}
 .dt-hot{box-shadow:0 0 0 3px rgba(74,157,232,.4);transform:scale(.98)}
 .dt-search{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #E3EAF2;border-radius:17px;padding:8px 12px;font-size:12.5px;color:#22303F}
 .dt-search .cur{display:inline-block;width:2px;height:14px;background:#4A9DE8;animation:dtbl 1s steps(1) infinite;vertical-align:-2px}
@@ -73,37 +80,40 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC
 .dt-fin-bub::after{content:"";position:absolute;left:16px;bottom:-12px;border:10px solid transparent;border-top-color:#fff;border-left-color:#fff}
 .dt-fin-bub b{width:10px;height:10px;border-radius:50%;background:#7AB9F0}
 .dt-fin-name{font-size:30px;font-weight:800;color:#fff;letter-spacing:.5px}
-.dt-fin-tag{font-size:15px;color:#fff;opacity:.95}
+.dt-fin-tag{font-size:15px;color:#fff;opacity:.95;text-align:center;padding:0 20px}
 .dt-replay{font-size:13px;color:#5B6B7E;background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:6px;font-family:inherit}
 .dt-foot{font-size:12px;color:#93A3B4;text-align:center}
 </style>
 </head>
 <body>
 <div class="dt-wrap">
-  <div class="dt-title">💬 <span>Ditto</span> — says it for you</div>
-  <div class="dt-tabs">
-    <button class="dt-tab on" id="dtTab1">1 · Decline extra work</button>
-    <button class="dt-tab" id="dtTab2">2 · Win the refund</button>
+  <div class="dt-toprow">
+    <div class="dt-title">💬 <span>Ditto</span> <span id="dtTitleTag">— 你的嘴替</span></div>
+    <div class="dt-lang">
+      <button id="dtLangZh" class="on">中文</button>
+      <button id="dtLangEn">EN</button>
+    </div>
   </div>
-  <div class="dt-cap" id="dtCap">Your colleague strikes again 😮‍💨</div>
+  <div class="dt-tabs">
+    <button class="dt-tab on" id="dtTab1">1</button>
+    <button class="dt-tab" id="dtTab2">2</button>
+  </div>
+  <div class="dt-cap" id="dtCap"></div>
 
   <div class="dt-device">
     <div class="dt-screen">
       <div class="dt-head">
-        <div class="dt-ava" id="dtAva">M</div>
+        <div class="dt-ava" id="dtAva">A</div>
         <div style="display:flex;flex-direction:column">
-          <span class="dt-hname" id="dtHName">Magnus · Oslo team</span>
-          <span class="dt-hsub" id="dtHSub">online</span>
+          <span class="dt-hname" id="dtHName"></span>
+          <span class="dt-hsub" id="dtHSub"></span>
         </div>
       </div>
-
       <div class="dt-chat" id="dtChat"></div>
-
       <div class="dt-inputbar">
-        <div class="dt-field ph" id="dtField">Message</div>
+        <div class="dt-field ph" id="dtField"></div>
         <div class="dt-send" id="dtSend">↑</div>
       </div>
-
       <div class="dt-kb" id="dtKb">
         <div class="dt-kb-top">
           <div class="dt-kb-logo">💬</div>
@@ -111,217 +121,237 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC
         </div>
         <div class="dt-pane">
           <div id="dtEntries">
-            <div class="dt-chip" id="dtChip" style="display:none">
-              <span>📋</span>
-              <span id="dtChipTxt">Read clipboard: message or screenshot</span>
-            </div>
-            <div class="dt-entry" id="dtE1">
-              <div class="ic">🪄</div>
-              <div><div class="tt">Reply for me</div><div class="st">Read them, pick a stance</div></div>
-            </div>
-            <div class="dt-entry">
-              <div class="ic">✨</div>
-              <div><div class="tt">Polish my draft</div><div class="st">Make your wording land</div></div>
-            </div>
-            <div class="dt-entry" id="dtE3">
-              <div class="ic">🌐</div>
-              <div><div class="tt">Translate</div><div class="st">Any language, naturally</div></div>
-            </div>
+            <div class="dt-chip" id="dtChip" style="display:none"><span>📋</span><span id="dtChipTxt"></span></div>
+            <div class="dt-entry" id="dtE1"><div class="ic">🪄</div><div><div class="tt" id="dtTt1"></div><div class="st" id="dtSt1"></div></div></div>
+            <div class="dt-entry"><div class="ic">✨</div><div><div class="tt" id="dtTt2"></div><div class="st" id="dtSt2"></div></div></div>
+            <div class="dt-entry" id="dtE3"><div class="ic">🌐</div><div><div class="tt" id="dtTt3"></div><div class="st" id="dtSt3"></div></div></div>
           </div>
-
           <div class="dt-sub" id="dtStances">
-            <div class="dt-sub-title">How do you want to respond?</div>
+            <div class="dt-sub-title" id="dtStTitle"></div>
             <div class="dt-stgrid" id="dtStGrid"></div>
           </div>
-
-          <div class="dt-sub" id="dtLoading">
-            <div class="dt-load"><div class="dt-spin"></div><span>Finding the right words…</span></div>
-          </div>
-
+          <div class="dt-sub" id="dtLoading"><div class="dt-load"><div class="dt-spin"></div><span id="dtLoadTxt"></span></div></div>
           <div class="dt-sub" id="dtResult">
             <div class="dt-res" id="dtResTxt"></div>
+            <div class="dt-tones" id="dtTones"></div>
             <div class="dt-resbtns">
-              <div class="dt-ghost" id="dtBtnTr">🌐 Translate</div>
-              <div class="dt-fillbtn" id="dtBtnFill">✓ Insert</div>
+              <div class="dt-ghost" id="dtBtnTr">🌐 <span id="dtTrTxt"></span></div>
+              <div class="dt-fillbtn" id="dtBtnFill">✓ <span id="dtFillTxt"></span></div>
             </div>
           </div>
-
           <div class="dt-sub" id="dtSearch">
             <div class="dt-search">🔍 <span id="dtQ"></span><span class="cur"></span></div>
             <div id="dtLangs"></div>
           </div>
         </div>
       </div>
-
       <div class="dt-flash" id="dtFlash"></div>
       <div class="dt-fin" id="dtFin">
         <div class="dt-fin-bub"><b></b><b></b><b></b></div>
         <div class="dt-fin-name">Ditto</div>
-        <div class="dt-fin-tag">Says it for you — in any language</div>
+        <div class="dt-fin-tag" id="dtFinTag"></div>
       </div>
     </div>
   </div>
-
-  <button class="dt-replay" id="dtReplay">↻ Replay</button>
-  <div class="dt-foot">An AI keyboard for iOS · demo preview</div>
+  <button class="dt-replay" id="dtReplay">↻ <span id="dtReplayTxt"></span></button>
+  <div class="dt-foot" id="dtFoot"></div>
 </div>
 
 <script>
 (function(){
   var $=function(id){return document.getElementById(id)};
+  var DATA={
+    zh:{
+      titleTag:"— 你的嘴替", tab1:"1 · 婉拒加活", tab2:"2 · 争取退款",
+      online:"在线", loadTxt:"正在斟酌措辞…", replay:"重播", foot:"一款 iOS AI 键盘 · demo 预览", finTag:"你的嘴替 · 一句话说到位",
+      entries:{reply:["帮我回复","读懂对方，选个态度"],polish:["帮我润色","让你写的更到位"],translate:["帮我翻译","译成任何语言，地道不刻板"]},
+      trTxt:"翻译", fillTxt:"填入", stTitle:"你想怎么回？",
+      chipIdle:"读剪贴板：消息或截图", chipLoaded:"已读取截图 ✓ — 整段对话都看懂了",
+      tones:["更简短","更强硬","更委婉","更幽默","更正式"],
+      s1:{ava:"A",avaBg:"#5B6B7E",name:"Alex · 悉尼团队",sub:"在线",
+        incoming:"Hey! Could you also take the Q3 vendor report? I'm totally swamped 🙏",
+        capIntro:"同事又来甩活了 😮‍💨",
+        capDraft:"你真想打的字…太冲，发不出去",
+        draft:"不行，这月我已经接了你俩的活了",
+        capSwitch:"切到 Ditto → 帮我回复",
+        capStance:"它读懂了局面，给你几种态度",
+        stances:["委婉拒绝","帮一部分","让他排优先级","直接答应"],
+        capReply:"礼貌、有分寸、边界还在",
+        reply:"这周我这边也排满了，实在分身乏术。如果 vendor report 能等到下周二，我很乐意帮你看看；要是急的话，或许可以先问问 Sam？",
+        capTone:"觉得啰嗦？一键换个语气 👇",
+        toneReply:"这周我实在排满了。要是能等到下周二，我很乐意接；如果急，可以先找 Sam 看看？",
+        capTrans:"要发给英文同事？一键译成地道英文",
+        transQuery:"eng", transRows:[["English","英语"],["中文","Chinese"],["日本語","Japanese"]], transPick:0,
+        capTransDone:"地道英文，不是翻译腔",
+        translated:"My plate's completely full this week, so I can't take it on. If the vendor report can wait until Tuesday I'd gladly help — otherwise maybe Sam has some bandwidth?",
+        capSend:"一键填入，发送 ✅",
+        incomingReply:"No worries at all, Tuesday works! 🙌",
+        capEnd:"边界立住了，关系没伤 🤝"},
+      s2:{ava:"客",avaBg:"#E58A3A",name:"家酿客服",sub:"几分钟内回复",
+        msgs:[["in","很抱歉，订单 #48213 的 30 天退货期已于 6 月 25 日截止。"],
+              ["out","可我 6 月 20 日就报修了啊，那明明在期限内？？"],
+              ["in","系统显示申请是 7 月 1 日提交的。作为补偿，我们可以提供 15% 店铺积分。"]],
+        capIntro:"和客服第 4 回合了，毫无进展",
+        capShot:"别再重打一遍——直接截图",
+        capRead:"Ditto 一张截图读懂整段对话",
+        capStance:"选个态度",
+        stances:["引用他们的政策","强硬据理","要求转主管","接受积分"],
+        capReplyGen:"日期、工单号、他们自己的政策——全从截图里抓出来",
+        reply:"积分我不能接受。我最早是 6 月 20 日报修的（工单 #5521），完全在 30 天期限内，而且贵司政策明确对质量问题全额退款。请升级处理，对订单 #48213 全额退款。",
+        capSend:"一键填入，发送",
+        incomingReply:"您说得对，我已升级并按原路全额退款，给您带来不便非常抱歉。",
+        capEnd:"全额退款到手 ✅ 它读懂了这场仗，还打赢了。"}
+    },
+    en:{
+      titleTag:"— says it for you", tab1:"1 · Decline extra work", tab2:"2 · Win the refund",
+      online:"online", loadTxt:"Finding the right words…", replay:"Replay", foot:"An AI keyboard for iOS · demo preview", finTag:"Says it for you — in any language",
+      entries:{reply:["Reply for me","Read them, pick a stance"],polish:["Polish my draft","Make your wording land"],translate:["Translate","Any language, naturally"]},
+      trTxt:"Translate", fillTxt:"Insert", stTitle:"How do you want to respond?",
+      chipIdle:"Read clipboard: message or screenshot", chipLoaded:"Screenshot loaded ✓ — whole thread understood",
+      tones:["Shorter","Firmer","Softer","Funnier","Formal"],
+      s1:{ava:"M",avaBg:"#5B6B7E",name:"Magnus · Oslo team",sub:"online",
+        incoming:"Hey! Could you also take over the Q3 vendor report? I'm totally swamped this week 🙏",
+        capIntro:"Your colleague strikes again 😮‍💨",
+        capDraft:"What you'd actually type… too blunt to send",
+        draft:"No. I already took 2 of your tasks this month",
+        capSwitch:"Switch to Ditto → Reply for me",
+        capStance:"It reads the situation — pick your stance",
+        stances:["Decline politely","Help partially","Ask to prioritize","Just say yes"],
+        capReply:"Polite, clever, boundary intact",
+        reply:"I'd love to help, but I'm at full capacity with the launch this week. If the vendor report can wait until Tuesday I'll gladly take a look — otherwise Sam might have bandwidth?",
+        capTone:"Too wordy? Change the tone in one tap 👇",
+        toneReply:"I'm at full capacity this week. If the vendor report can wait till Tuesday I'll gladly take it — otherwise maybe Sam has bandwidth?",
+        capTrans:"Working with Oslo? Say it in their language",
+        transQuery:"nor", transRows:[["English","English"],["Norsk","Norwegian"],["中文","Chinese"]], transPick:1,
+        capTransDone:"Flawless Norwegian — zero clichés",
+        translated:"Jeg er helt fullbooket denne uken. Hvis leverandørrapporten kan vente til tirsdag, tar jeg den gjerne – ellers har kanskje Sam kapasitet?",
+        capSend:"Insert → send ✅",
+        incomingReply:"Haha forstått! Tirsdag er helt greit 👍",
+        capEnd:"Boundary set. Friendship intact. 🇳🇴"},
+      s2:{ava:"CS",avaBg:"#E58A3A",name:"HomeBrew Support",sub:"replies in minutes",
+        msgs:[["in","Unfortunately your 30-day return window for order #48213 ended on June 25."],
+              ["out","But I reported the leak on June 20 — that IS within the window??"],
+              ["in","Our system shows the request was opened on July 1. As a courtesy we can offer 15% store credit."]],
+        capIntro:"Round 4 with support. Going nowhere.",
+        capShot:"Don't retype the whole saga — screenshot it",
+        capRead:"Ditto reads the entire thread from one screenshot",
+        capStance:"Pick your stance",
+        stances:["Cite their policy","Push back firmly","Ask for a manager","Accept the credit"],
+        capReplyGen:"Dates, ticket number, their own policy — all from the screenshot",
+        reply:"Thanks, but store credit doesn't work here. I first reported the leak on June 20 — ticket #5521 — well within the 30-day window, and your own policy grants full refunds for defective items. Please escalate and process a full refund for order #48213.",
+        capSend:"Insert → send",
+        incomingReply:"You're right — I've escalated this and processed a full refund to your original payment. Apologies for the confusion.",
+        capEnd:"Full refund approved ✅ It read the fight — and won it."}
+    }
+  };
+
+  var LANG='zh', D=DATA.zh, curScene=1, timers=[];
   var cap=$('dtCap'),chat=$('dtChat'),field=$('dtField'),send=$('dtSend'),kb=$('dtKb'),
       entries=$('dtEntries'),e1=$('dtE1'),e3=$('dtE3'),chip=$('dtChip'),chipTxt=$('dtChipTxt'),
-      stances=$('dtStances'),stGrid=$('dtStGrid'),loading=$('dtLoading'),
-      result=$('dtResult'),resTxt=$('dtResTxt'),btnTr=$('dtBtnTr'),btnFill=$('dtBtnFill'),
+      stances=$('dtStances'),stGrid=$('dtStGrid'),stTitle=$('dtStTitle'),loading=$('dtLoading'),
+      result=$('dtResult'),resTxt=$('dtResTxt'),tones=$('dtTones'),btnTr=$('dtBtnTr'),btnFill=$('dtBtnFill'),
       search=$('dtSearch'),q=$('dtQ'),langsBox=$('dtLangs'),flash=$('dtFlash'),fin=$('dtFin'),
       tab1=$('dtTab1'),tab2=$('dtTab2'),ava=$('dtAva'),hName=$('dtHName'),hSub=$('dtHSub');
 
-  var EN1="I'd love to help, but I'm at full capacity with the launch this week. If the vendor report can wait until Tuesday I'll gladly take a look — otherwise Sam might have bandwidth?";
-  var NO1="Jeg skulle gjerne hjulpet, men jeg er helt fullbooket med lanseringen denne uken. Hvis leverandørrapporten kan vente til tirsdag, tar jeg gjerne en titt – hvis ikke har kanskje Sam kapasitet?";
-  var EN2="Thanks, but store credit doesn't work here. I first reported the leak on June 20 — ticket #5521 — well within the 30-day window, and your own policy grants full refunds for defective items. Please escalate and process a full refund for order #48213.";
-
-  var timers=[];
   function later(fn,ms){timers.push(setTimeout(fn,ms))}
   function clearAll(){timers.forEach(clearTimeout);timers=[]}
   function caption(t){cap.style.opacity=0;later(function(){cap.textContent=t;cap.style.opacity=1},260)}
-  function bubble(cls,text){
-    var b=document.createElement('div');b.className='dt-bub '+cls;b.textContent=text;
-    chat.appendChild(b);later(function(){b.classList.add('show')},60);return b;
+  function bubble(cls,text){var b=document.createElement('div');b.className='dt-bub '+cls;b.textContent=text;chat.appendChild(b);later(function(){b.classList.add('show')},60);return b}
+  function subShow(el){[stances,loading,result,search].forEach(function(x){x.classList.remove('show')});entries.style.opacity=el?0:1;if(el)el.classList.add('show')}
+  function setStances(arr){stGrid.innerHTML='';return arr.map(function(t){var d=document.createElement('div');d.className='dt-st';d.textContent=t;stGrid.appendChild(d);return d})}
+  function setTones(arr){tones.innerHTML='';return arr.map(function(t){var d=document.createElement('div');d.className='dt-tone';d.textContent=t;tones.appendChild(d);return d})}
+  function setLangs(arr,q0){langsBox.innerHTML='';q.textContent=q0;return arr.map(function(a){var d=document.createElement('div');d.className='dt-lrow';d.innerHTML=a[0]+' <span>'+a[1]+'</span>';langsBox.appendChild(d);return d})}
+
+  function applyStatic(){
+    $('dtTitleTag').textContent=D.titleTag;tab1.textContent=D.tab1;tab2.textContent=D.tab2;
+    stTitle.textContent=D.stTitle;$('dtLoadTxt').textContent=D.loadTxt;
+    $('dtTt1').textContent=D.entries.reply[0];$('dtSt1').textContent=D.entries.reply[1];
+    $('dtTt2').textContent=D.entries.polish[0];$('dtSt2').textContent=D.entries.polish[1];
+    $('dtTt3').textContent=D.entries.translate[0];$('dtSt3').textContent=D.entries.translate[1];
+    $('dtTrTxt').textContent=D.trTxt;$('dtFillTxt').textContent=D.fillTxt;
+    $('dtFinTag').textContent=D.finTag;$('dtReplayTxt').textContent=D.replay;$('dtFoot').textContent=D.foot;
+    document.title="Ditto — "+(LANG==='zh'?"你的嘴替":"says it for you");
   }
-  function subShow(el){[stances,loading,result,search].forEach(function(x){x.classList.remove('show')});
-    entries.style.opacity=el?0:1;if(el)el.classList.add('show')}
-  function setStances(arr){stGrid.innerHTML='';return arr.map(function(t){
-    var d=document.createElement('div');d.className='dt-st';d.textContent=t;stGrid.appendChild(d);return d;})}
-  function setLangs(arr,q0){langsBox.innerHTML='';q.textContent=q0;return arr.map(function(a){
-    var d=document.createElement('div');d.className='dt-lrow';d.innerHTML=a[0]+' <span>'+a[1]+'</span>';
-    langsBox.appendChild(d);return d;})}
   function resetPhone(){
-    chat.innerHTML='';field.textContent='Message';field.className='dt-field ph';
-    send.className='dt-send';kb.classList.remove('open');subShow(null);
-    e1.classList.remove('hot');e3.classList.remove('hot');
+    chat.innerHTML='';field.textContent='';field.className='dt-field ph';send.className='dt-send';
+    kb.classList.remove('open');subShow(null);e1.classList.remove('hot');e3.classList.remove('hot');
     btnTr.classList.remove('dt-hot');btnFill.classList.remove('dt-hot');
-    chip.style.display='none';chip.classList.remove('loaded');
-    chipTxt.textContent='Read clipboard: message or screenshot';
-    fin.classList.remove('show');resTxt.textContent='';
+    chip.style.display='none';chip.classList.remove('loaded');chipTxt.textContent=D.chipIdle;
+    fin.classList.remove('show');resTxt.textContent='';tones.innerHTML='';
   }
-  function setTab(n){tab1.classList.toggle('on',n===1);tab2.classList.toggle('on',n===2)}
+  function setTab(n){curScene=n;tab1.classList.toggle('on',n===1);tab2.classList.toggle('on',n===2)}
 
   function scene1(){
-    clearAll();resetPhone();setTab(1);
-    ava.textContent='M';ava.style.background='#5B6B7E';
-    hName.textContent='Magnus · Oslo team';hSub.textContent='online';
-    caption('Your colleague strikes again 😮‍💨');
-    later(function(){bubble('dt-in',"Hey! Could you also take over the Q3 vendor report? I'm totally swamped this week 🙏")},400);
-
-    later(function(){
-      caption("What you'd actually type… too blunt to send");
-      field.textContent='No. I already took 2 of your tasks this month';
-      field.classList.remove('ph');field.classList.add('glow');
-    },2800);
-
-    later(function(){
-      caption('Switch to Ditto → Reply for me');
-      field.classList.remove('glow');kb.classList.add('open');
-    },5400);
+    clearAll();applyStatic();resetPhone();setTab(1);var s=D.s1;
+    ava.textContent=s.ava;ava.style.background=s.avaBg;hName.textContent=s.name;hSub.textContent=s.sub;
+    cap.textContent=s.capIntro;
+    later(function(){bubble('dt-in',s.incoming)},400);
+    later(function(){caption(s.capDraft);field.textContent=s.draft;field.classList.remove('ph');field.classList.add('glow')},2800);
+    later(function(){caption(s.capSwitch);field.classList.remove('glow');kb.classList.add('open')},5400);
     later(function(){e1.classList.add('hot')},6700);
-
     var chips;
-    later(function(){
-      caption('It reads the situation — pick your stance');
-      e1.classList.remove('hot');
-      chips=setStances(['Decline politely','Help partially','Ask to prioritize','Just say yes']);
-      subShow(stances);
-    },7700);
-    later(function(){chips[0].classList.add('hot')},9700);
-
-    later(function(){caption('Polite, clever, boundary intact');subShow(loading)},10500);
-    later(function(){resTxt.textContent=EN1;subShow(result)},11400);
-
-    later(function(){caption("Working with Oslo? Say it in their language");btnTr.classList.add('dt-hot')},14200);
+    later(function(){caption(s.capStance);e1.classList.remove('hot');chips=setStances(s.stances);subShow(stances)},7700);
+    later(function(){chips[0].classList.add('hot')},9500);
+    later(function(){caption(s.capReply);subShow(loading)},10300);
+    var toneEls;
+    later(function(){resTxt.textContent=s.reply;toneEls=setTones(D.tones);subShow(result)},11300);
+    /* ---- tone-change feature ---- */
+    later(function(){caption(s.capTone);toneEls[0].classList.add('hot')},13600);
+    later(function(){toneEls[0].classList.remove('hot');subShow(loading)},15200);
+    later(function(){resTxt.textContent=s.toneReply;subShow(result)},16100);
+    /* ---- translate ---- */
+    later(function(){caption(s.capTrans);btnTr.classList.add('dt-hot')},18400);
     var rows;
-    later(function(){
-      btnTr.classList.remove('dt-hot');
-      rows=setLangs([['English','English'],['Norsk','Norwegian'],['中文','Chinese']],'nor');
-      subShow(search);
-    },15400);
-    later(function(){rows[0].remove();rows[2].remove();rows[1].classList.add('hot')},17000);
-    later(function(){subShow(loading)},17800);
-    later(function(){caption('Flawless Norwegian — zero clichés');resTxt.textContent=NO1;subShow(result)},18700);
-
-    later(function(){btnFill.classList.add('dt-hot')},21200);
-    later(function(){
-      caption('Insert → send ✅');
-      btnFill.classList.remove('dt-hot');kb.classList.remove('open');
-      field.textContent=NO1;field.classList.remove('ph');send.classList.add('on');
-    },21800);
-    later(function(){send.classList.add('tap')},23000);
-    later(function(){
-      send.classList.remove('tap');send.classList.remove('on');
-      bubble('dt-out',NO1);
-      field.textContent='Message';field.classList.add('ph');
-    },23300);
-    later(function(){bubble('dt-in','Haha forstått! Tirsdag er helt greit 👍')},24800);
-    later(function(){caption('Boundary set. Friendship intact. 🇳🇴')},25200);
-    later(scene2,27600);
+    later(function(){btnTr.classList.remove('dt-hot');rows=setLangs(s.transRows,s.transQuery);subShow(search)},19600);
+    later(function(){rows.forEach(function(r,i){if(i!==s.transPick)r.remove()});rows[s.transPick].classList.add('hot')},21200);
+    later(function(){subShow(loading)},22000);
+    later(function(){caption(s.capTransDone);resTxt.textContent=s.translated;setTones(D.tones);subShow(result)},22900);
+    later(function(){btnFill.classList.add('dt-hot')},25400);
+    later(function(){caption(s.capSend);btnFill.classList.remove('dt-hot');kb.classList.remove('open');field.textContent=s.translated;field.classList.remove('ph');send.classList.add('on')},26000);
+    later(function(){send.classList.add('tap')},27200);
+    later(function(){send.classList.remove('tap');send.classList.remove('on');bubble('dt-out',s.translated);field.textContent='';field.classList.add('ph')},27500);
+    later(function(){bubble('dt-in',s.incomingReply)},29000);
+    later(function(){caption(s.capEnd)},29400);
+    later(scene2,32000);
   }
 
   function scene2(){
-    clearAll();resetPhone();setTab(2);
-    ava.textContent='CS';ava.style.background='#E58A3A';
-    hName.textContent='HomeBrew Support';hSub.textContent='replies in minutes';
-    caption('Round 4 with support. Going nowhere.');
-    later(function(){bubble('dt-in','Unfortunately your 30-day return window for order #48213 ended on June 25.')},300);
-    later(function(){bubble('dt-out','But I reported the leak on June 20 — that IS within the window??')},1300);
-    later(function(){bubble('dt-in','Our system shows the request was opened on July 1. As a courtesy we can offer 15% store credit.')},2300);
-
-    later(function(){caption("Don't retype the whole saga — screenshot it")},4200);
+    clearAll();applyStatic();resetPhone();setTab(2);var s=D.s2;
+    ava.textContent=s.ava;ava.style.background=s.avaBg;hName.textContent=s.name;hSub.textContent=s.sub;
+    cap.textContent=s.capIntro;
+    later(function(){bubble('dt-'+s.msgs[0][0],s.msgs[0][1])},300);
+    later(function(){bubble('dt-'+s.msgs[1][0],s.msgs[1][1])},1300);
+    later(function(){bubble('dt-'+s.msgs[2][0],s.msgs[2][1])},2300);
+    later(function(){caption(s.capShot)},4200);
     later(function(){flash.style.opacity=.9},5400);
     later(function(){flash.style.opacity=0},5600);
-
-    later(function(){
-      caption('Ditto reads the entire thread from one screenshot');
-      kb.classList.add('open');chip.style.display='flex';
-    },6400);
-    later(function(){
-      chip.classList.add('loaded');
-      chipTxt.textContent='Screenshot loaded ✓ — whole thread understood';
-    },7600);
-
+    later(function(){caption(s.capRead);kb.classList.add('open');chip.style.display='flex'},6400);
+    later(function(){chip.classList.add('loaded');chipTxt.textContent=D.chipLoaded},7600);
     later(function(){e1.classList.add('hot')},9200);
     var chips;
-    later(function(){
-      caption('Pick your stance');
-      e1.classList.remove('hot');
-      chips=setStances(['Cite their policy','Push back firmly','Ask for a manager','Accept the credit']);
-      subShow(stances);
-    },10000);
+    later(function(){caption(s.capStance);e1.classList.remove('hot');chips=setStances(s.stances);subShow(stances)},10000);
     later(function(){chips[0].classList.add('hot')},12000);
-
-    later(function(){caption('Dates, ticket number, their own policy — all from the screenshot');subShow(loading)},12800);
-    later(function(){resTxt.textContent=EN2;subShow(result)},13800);
-
-    later(function(){btnFill.classList.add('dt-hot')},17400);
-    later(function(){
-      caption('Insert → send');
-      btnFill.classList.remove('dt-hot');kb.classList.remove('open');
-      field.textContent=EN2;field.classList.remove('ph');send.classList.add('on');
-    },18000);
-    later(function(){send.classList.add('tap')},19200);
-    later(function(){
-      send.classList.remove('tap');send.classList.remove('on');
-      bubble('dt-out',EN2);field.textContent='Message';field.classList.add('ph');
-    },19500);
-    later(function(){bubble('dt-in',"You're right — I've escalated this and processed a full refund to your original payment. Apologies for the confusion.")},21200);
-    later(function(){caption('Full refund approved ✅ It read the fight — and won it.')},21600);
-
-    later(function(){fin.classList.add('show')},24400);
-    later(scene1,27400);
+    later(function(){caption(s.capReplyGen);subShow(loading)},12800);
+    later(function(){resTxt.textContent=s.reply;setTones(D.tones);subShow(result)},13800);
+    later(function(){btnFill.classList.add('dt-hot')},17200);
+    later(function(){caption(s.capSend);btnFill.classList.remove('dt-hot');kb.classList.remove('open');field.textContent=s.reply;field.classList.remove('ph');send.classList.add('on')},17800);
+    later(function(){send.classList.add('tap')},19000);
+    later(function(){send.classList.remove('tap');send.classList.remove('on');bubble('dt-out',s.reply);field.textContent='';field.classList.add('ph')},19300);
+    later(function(){bubble('dt-in',s.incomingReply)},21000);
+    later(function(){caption(s.capEnd)},21400);
+    later(function(){fin.classList.add('show')},24200);
+    later(scene1,27200);
   }
 
-  tab1.addEventListener('click',scene1);
-  tab2.addEventListener('click',scene2);
-  $('dtReplay').addEventListener('click',scene1);
-  scene1();
+  function play(n){clearAll();(n===2?scene2:scene1)()}
+  function setLang(l){LANG=l;D=DATA[l];$('dtLangZh').classList.toggle('on',l==='zh');$('dtLangEn').classList.toggle('on',l==='en');play(curScene)}
+
+  $('dtLangZh').addEventListener('click',function(){setLang('zh')});
+  $('dtLangEn').addEventListener('click',function(){setLang('en')});
+  tab1.addEventListener('click',function(){play(1)});
+  tab2.addEventListener('click',function(){play(2)});
+  $('dtReplay').addEventListener('click',function(){play(curScene)});
+  applyStatic();scene1();
 })();
 </script>
 </body>
